@@ -10,6 +10,7 @@ class Manufacturer extends Model
 
     public function carModels()
     {
+        //hasMany означава "има много"
         return $this->hasMany(CarModel::class);
     }
 }

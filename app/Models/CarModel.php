@@ -10,6 +10,7 @@ class CarModel extends Model
 
     public function manufacturer()
     {
+        //$belongsTo означава "припада на"
         return $this->belongsTo(Manufacturer::class);
     }
 

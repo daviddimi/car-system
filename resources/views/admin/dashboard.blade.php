@@ -7,6 +7,7 @@
                 <div class="card-body">
                     <h5 class="card-title">Производители</h5>
                     <p class="display-6 mb-0">{{ $manufacturersCount }}</p>
+                    <a href="{{ route('admin.manufacturers.index') }}" class="stretched-link text-white"></a>
                 </div>
             </div>
         </div>

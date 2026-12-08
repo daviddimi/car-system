@@ -43,6 +43,13 @@
 </nav>
 
     <main class="container py-4">
+<!-- ако получим success известие ни се приказва зелено поле-->
+        @if (session('success'))
+    <div class="alert alert-success alert-dismissible fade show">
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+        @endif
         {{ $slot }}
     </main>
 

@@ -20,6 +20,25 @@
                 <a class="nav-link {{ request()->routeIs('cars.index') ? 'active' : '' }}" href="{{ route('cars.index') }}">Автомобили</a>
             </li>
         </ul>
+        <ul class="navbar-nav ms-auto">
+    @auth
+<!-- това го виждаме само ако сме се логнали -->
+        <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('admin.*') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">Админ панел</a>
+        </li>
+        <li class="nav-item">
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="btn btn-link nav-link">Изход ({{ auth()->user()->name }})</button>
+            </form>
+        </li>
+    @else
+    <!-- това го виждаме само ако не сме се логнали -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('login') }}">Вход</a>
+        </li>
+    @endauth
+</ul>
     </div>
 </nav>
 

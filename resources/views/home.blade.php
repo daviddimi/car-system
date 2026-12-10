@@ -6,7 +6,7 @@
             <div class="col-md-4 mb-4">
                 <div class="card h-100 shadow-sm">
                     @if ($car->image)
-                        <img src="{{ asset('storage/' . $car->image) }}" class="card-img-top" alt="{{ $car->carModel->name }}">
+                       <img src="{{ asset('storage/' . $car->image) }}" class="card-img-top" alt="{{ $car->carModel->name }}" style="height: 200px; object-fit: cover;">
                     @endif
                     <div class="card-body">
                         <h5 class="card-title">

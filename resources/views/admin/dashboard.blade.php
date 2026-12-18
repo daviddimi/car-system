@@ -25,7 +25,6 @@
                 <div class="card-body">
                     <h5 class="card-title">Автомобили</h5>
                     <p class="display-6 mb-0">{{ $carsCount }}</p>
-                    <p class="display-6 mb-0">{{ $carsCount }}</p>
                     <a href="{{ route('admin.cars.index') }}" class="stretched-link text-white"></a>
                 </div>
             </div>

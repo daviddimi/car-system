@@ -34,6 +34,7 @@
                 <div class="card-body">
                     <h5 class="card-title">Потребители</h5>
                     <p class="display-6 mb-0">{{ $usersCount }}</p>
+                    <a href="{{ route('admin.users.index') }}" class="stretched-link text-white"></a>
                 </div>
             </div>
         </div>

@@ -8,6 +8,7 @@ use App\Http\Controllers\CarController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\UserController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/cars', [CarController::class, 'index'])->name('cars.index');
@@ -25,5 +26,6 @@ Route::middleware('auth')->group(function () {
         Route::resource('manufacturers', ManufacturerController::class)->except('show');
         Route::resource('car-models', CarModelController::class)->except('show');
         Route::resource('cars', AdminCarController::class)->except('show');
+        Route::resource('users', UserController::class)->only(['index', 'create', 'store', 'destroy']);
     });
 });

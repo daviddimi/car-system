@@ -7,6 +7,7 @@ use App\Models\CarModel;
 use App\Models\Manufacturer;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Storage;
 
 class CarModelController extends Controller
 {
@@ -67,6 +68,12 @@ class CarModelController extends Controller
 
     public function destroy(CarModel $carModel)
     {
+        foreach ($carModel->cars as $car) {
+        if ($car->image) {
+        Storage::disk('public')->delete($car->image);
+    }
+}
+
         $carModel->delete();
 
         return redirect()->route('admin.car-models.index')

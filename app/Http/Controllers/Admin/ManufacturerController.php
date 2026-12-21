@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Manufacturer;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Storage;
 
 class ManufacturerController extends Controller
 {
@@ -54,6 +55,13 @@ class ManufacturerController extends Controller
 
     public function destroy(Manufacturer $manufacturer)
     {
+        foreach ($manufacturer->carModels()->with('cars')->get() as $carModel) {
+        foreach ($carModel->cars as $car) {
+        if ($car->image) {
+            Storage::disk('public')->delete($car->image);
+        }
+    }
+}
         $manufacturer->delete();
 
         return redirect()->route('admin.manufacturers.index')

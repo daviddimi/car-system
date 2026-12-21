@@ -54,11 +54,11 @@ php artisan serve
 В GitHub Codespaces първите две команди не са нужни. Приложението се отваря от таба **Ports**, порт 8000.
 
 ## Вход в админ панела
-- Имейл: 'admin@example.com'
-- Парола: 'password'
+- Имейл: `admin@example.com`
+- Парола: `password`
 
 Това е тестов профил, създаден от seeder-a.
 
 ## Лиценз 
 
-Проектът е с лиценз MIT. Вижте файла [LICENSE] (LICENSE).
+Проектът е с лиценз MIT. Вижте файла [LICENSE](LICENSE).

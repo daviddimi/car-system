@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\CarModel;
 use App\Models\Manufacturer;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class CarModelController extends Controller
 {
@@ -69,10 +69,10 @@ class CarModelController extends Controller
     public function destroy(CarModel $carModel)
     {
         foreach ($carModel->cars as $car) {
-        if ($car->image) {
-        Storage::disk('public')->delete($car->image);
-    }
-}
+            if ($car->image) {
+                Storage::disk('public')->delete($car->image);
+            }
+        }
 
         $carModel->delete();
 

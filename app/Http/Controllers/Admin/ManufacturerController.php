@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Manufacturer;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class ManufacturerController extends Controller
 {
@@ -26,7 +26,7 @@ class ManufacturerController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255', 'unique:manufacturers,name'],
-            'founded_year' => ['required', 'integer', 'min:1800', 'max:' . date('Y')],
+            'founded_year' => ['required', 'integer', 'min:1800', 'max:'.date('Y')],
         ]);
 
         Manufacturer::create($validated);
@@ -44,7 +44,7 @@ class ManufacturerController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255', Rule::unique('manufacturers', 'name')->ignore($manufacturer)],
-            'founded_year' => ['required', 'integer', 'min:1800', 'max:' . date('Y')],
+            'founded_year' => ['required', 'integer', 'min:1800', 'max:'.date('Y')],
         ]);
 
         $manufacturer->update($validated);
@@ -56,12 +56,12 @@ class ManufacturerController extends Controller
     public function destroy(Manufacturer $manufacturer)
     {
         foreach ($manufacturer->carModels()->with('cars')->get() as $carModel) {
-        foreach ($carModel->cars as $car) {
-        if ($car->image) {
-            Storage::disk('public')->delete($car->image);
+            foreach ($carModel->cars as $car) {
+                if ($car->image) {
+                    Storage::disk('public')->delete($car->image);
+                }
+            }
         }
-    }
-}
         $manufacturer->delete();
 
         return redirect()->route('admin.manufacturers.index')

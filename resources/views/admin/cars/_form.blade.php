@@ -44,6 +44,11 @@
         <div class="mb-2">
             <img src="{{ asset('storage/' . $car->image) }}" alt="Текуща снимка" class="img-thumbnail" style="max-height: 150px;">
             <div class="form-text">Качете нова снимка, за да замените текущата.</div>
+            <div class="form-check mt-2">
+            <input type="checkbox" name="remove_image" id="remove_image" value="1"
+            class="form-check-input" @checked(old('remove_image'))>
+            <label for="remove_image" class="form-check-label">Премахни снимката</label>
+    </div>
         </div>
     @endif
 

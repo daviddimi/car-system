@@ -47,23 +47,26 @@ class CarController extends Controller
     }
 
     public function update(Request $request, Car $car)
-    {
-        $data = $request->validate($this->rules());
-        unset($data['image']);
+{
+    $data = $request->validate($this->rules());
+    unset($data['image']);
 
-        if ($request->hasFile('image')) {
-            if ($car->image) {
-                Storage::disk('public')->delete($car->image);
-            }
-
-            $data['image'] = $request->file('image')->store('cars', 'public');
+    if ($request->hasFile('image')) {
+        if ($car->image) {
+            Storage::disk('public')->delete($car->image);
         }
 
-        $car->update($data);
-
-        return redirect()->route('admin.cars.index')
-            ->with('success', 'Автомобилът е обновен успешно.');
+        $data['image'] = $request->file('image')->store('cars', 'public');
+    } elseif ($request->boolean('remove_image') && $car->image) {
+        Storage::disk('public')->delete($car->image);
+        $data['image'] = null;
     }
+
+    $car->update($data);
+
+    return redirect()->route('admin.cars.index')
+        ->with('success', 'Автомобилът е обновен успешно.');
+}
 
     public function destroy(Car $car)
     {
@@ -81,7 +84,7 @@ class CarController extends Controller
     {
         return [
             'car_model_id' => ['required', 'exists:car_models,id'],
-            'year' => ['required', 'integer', 'min:1886', 'max:' . date('Y')],
+            'year' => ['required', 'integer', 'min:1886', 'max:'.date('Y')],
             'mileage' => ['required', 'integer', 'min:0', 'max:2000000'],
             'image' => [
                 'nullable',

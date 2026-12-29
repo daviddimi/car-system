@@ -19,7 +19,7 @@
             <div class="col-md-4">
                 <label for="car_model_id" class="form-label">Модел</label>
                 <select name="car_model_id" id="car_model_id" class="form-select">
-                    <option value="">Всички</option>
+                    <option value="">Всички</option>2
                     @foreach ($carModels as $carModel)
         <!-- @ selected(..) означава избраната опция ако условието е true -->
                         <option value="{{ $carModel->id }}" @selected(request('car_model_id') == $carModel->id)>

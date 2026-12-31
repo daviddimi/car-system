@@ -2,6 +2,15 @@
     <h1 class="mb-4">Търсене на автомобили</h1>
 
     <!-- GET филтрите отиват в URL-a -->
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <form method="GET" action="{{ route('cars.index') }}" class="card card-body mb-4">
         <div class="row g-3">
             <div class="col-md-4">

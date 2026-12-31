@@ -6,12 +6,23 @@ use App\Models\Car;
 use App\Models\CarModel;
 use App\Models\Manufacturer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class CarController extends Controller
 {
     //Request $request съдържа данните от формите, напр. ?year=2020 в URL-а
     public function index(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+        'year' => ['nullable', 'integer', 'min:1886', 'max:'.date('Y')],
+        'manufacturer_id' => ['nullable', 'integer', 'exists:manufacturers,id'],
+        'car_model_id' => ['nullable', 'integer', 'exists:car_models,id'],
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->route('cars.index')->withErrors($validator);
+        }
+
         //започва търссенето но не го извършва
         $query = Car::with('carModel.manufacturer');
 

@@ -31,7 +31,7 @@
                     <option value="">Всички</option>
                     @foreach ($carModels as $carModel)
         <!-- @ selected(..) означава избраната опция ако условието е true -->
-                        <option value="{{ $carModel->id }}" @selected(request('car_model_id') == $carModel->id)>
+                        <option value="{{ $carModel->id }}" data-manufacturer="{{ $carModel->manufacturer_id }}" @selected(request('car_model_id') == $carModel->id)>
                             {{ $carModel->manufacturer->name }} {{ $carModel->name }}
                         </option>
                     @endforeach
@@ -79,4 +79,33 @@
 <!--$cars->links() чертае бутоните за страниците -->
         {{ $cars->links() }}
     @endif
+
+    <script>
+        const manufacturerSelect = document.getElementById('manufacturer_id');
+        const modelSelect = document.getElementById('car_model_id');
+
+        function filterModels() {
+            const manufacturerId = manufacturerSelect.value;
+
+            for (const option of modelSelect.options) {
+                // "Всички" винаги остава видима
+                if (option.value === '') {
+                    continue;
+                }
+
+                const matches = manufacturerId === '' || option.dataset.manufacturer === manufacturerId;
+
+                option.hidden = !matches;
+                option.disabled = !matches;
+
+                // ако избраният модел е на друг производител, го изчистваме
+                if (!matches && option.selected) {
+                    modelSelect.value = '';
+                }
+            }
+        }
+
+        manufacturerSelect.addEventListener('change', filterModels);
+        window.addEventListener('pageshow', filterModels);
+    </script>
 </x-layout>

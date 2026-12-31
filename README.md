@@ -13,6 +13,8 @@
 **Публична част**
 - Последно добавени автомобили на началната страница
 - Търсене по година, модел и производител
+- Страница с детайли и снимка за всеки автомобил
+- Собствена тема (`public/css/site.css`)
 
 **Админ панел**
 - Вход и изход
@@ -35,7 +37,7 @@
 - PHP 8.3+
 - Laravel 13
 - SQLite
-- Blade и Bootstrap 5 (тема Bootswatch Flatly)
+- Blade и Bootstrap 5 (админ панел с тема Bootswatch Flatly)
 
 ## Инсталация
 
@@ -58,6 +60,10 @@ php artisan serve
 - Парола: `password`
 
 Това е тестов профил, създаден от seeder-a.
+
+## Снимки
+
+Снимките на автомобилите в `database/seeders/images` са от [Unsplash](https://unsplash.com).
 
 ## Лиценз 
 

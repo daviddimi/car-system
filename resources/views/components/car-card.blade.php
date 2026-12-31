@@ -15,9 +15,9 @@
         <h2 class="card-title h5">
             {{ $car->carModel->manufacturer->name }} {{ $car->carModel->name }}
         </h2>
-        <p class="card-text">
-            Година: {{ $car->year }}<br>
-            Километри: {{ number_format($car->mileage, 0, ',', ' ') }} км
+               <p class="card-text d-flex flex-wrap gap-2">
+            <span class="plate">{{ $car->year }}</span>
+            <span class="odometer">{{ number_format($car->mileage, 0, ',', ' ') }} км</span>
         </p>
         <a href="{{ route('cars.show', $car) }}" class="btn btn-primary mt-auto">Детайли</a>
     </div>

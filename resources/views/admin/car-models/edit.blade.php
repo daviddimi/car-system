@@ -1,4 +1,4 @@
-<x-layout title="Редакция на модел">
+<x-admin-layout title="Редакция на модел">
     <h1 class="mb-4">Редакция: {{ $carModel->manufacturer->name }} {{ $carModel->name }}</h1>
 
     <div class="card card-body">
@@ -12,4 +12,4 @@
             <a href="{{ route('admin.car-models.index') }}" class="btn btn-outline-secondary">Отказ</a>
         </form>
     </div>
-</x-layout>
+</x-admin-layout>

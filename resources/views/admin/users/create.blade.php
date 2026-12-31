@@ -1,4 +1,4 @@
-<x-layout title="Нов потребител">
+<x-admin-layout title="Нов потребител">
     <h1 class="mb-4">Нов потребител</h1>
 
     <div class="card card-body">
@@ -44,4 +44,4 @@
             <a href="{{ route('admin.users.index') }}" class="btn btn-outline-secondary">Отказ</a>
         </form>
     </div>
-</x-layout>
+</x-admin-layout>

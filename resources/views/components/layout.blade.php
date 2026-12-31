@@ -6,18 +6,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }}</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5/dist/flatly/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;700;800&family=Sofia+Sans+Condensed:wght@800&display=swap">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}">
 </head>
-<body>
-    <nav class="navbar navbar-expand-lg bg-black" data-bs-theme="dark">
-    <div class="container">
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand site-nav" data-bs-theme="dark">
+    <div class="container flex-wrap">
         <a class="navbar-brand" href="{{ route('home') }}">Система за автомобили</a>
         <ul class="navbar-nav">
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Начало</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('cars.index') ? 'active' : '' }}" href="{{ route('cars.index') }}">Автомобили</a>
+                <a class="nav-link {{ request()->routeIs('cars.*') ? 'active' : '' }}" href="{{ route('cars.index') }}">Автомобили</a>
             </li>
         </ul>
         <ul class="navbar-nav ms-auto">
@@ -42,7 +44,9 @@
     </div>
 </nav>
 
-    <main class="container py-4">
+    {{ $hero ?? '' }}
+
+    <main class="container py-4 flex-grow-1">
 <!-- ако получим success известие ни се приказва зелено поле-->
         @if (session('success'))
     <div class="alert alert-success alert-dismissible fade show">

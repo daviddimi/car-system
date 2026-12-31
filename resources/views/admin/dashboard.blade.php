@@ -1,4 +1,4 @@
-<x-layout title="Админ панел">
+<x-admin-layout title="Админ панел">
     <h1 class="mb-4">Админ панел</h1>
 
     <div class="row g-4">
@@ -39,4 +39,4 @@
             </div>
         </div>
     </div>
-</x-layout>
+</x-admin-layout>

@@ -1,0 +1,105 @@
+/* Цветовете са на едно място, за да се сменят лесно */
+:root {
+    --asphalt: #23282d;
+    --line: #ffc61a;
+    --paper: #f1f3f4;
+    --ink: #1b1f23;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Sofia Sans', sans-serif;
+    font-size: 1.1rem;
+}
+
+h1, h2, .navbar-brand {
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    font-weight: 800;
+}
+
+/* Навигация */
+.site-nav {
+    background: var(--asphalt);
+}
+
+.site-nav .nav-link.active {
+    box-shadow: inset 0 -3px var(--line);
+}
+
+/* Начален банер: асфалт с жълта пътна маркировка */
+.hero {
+    position: relative;
+    background: var(--asphalt);
+    color: white;
+    padding: 4rem 0 5.5rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1;
+    max-width: 14em;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1.5rem;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 70px, transparent 70px 120px);
+}
+
+/* Бутони и страници */
+.btn-primary {
+    --bs-btn-bg: var(--line);
+    --bs-btn-border-color: var(--line);
+    --bs-btn-color: var(--ink);
+    --bs-btn-hover-bg: #e6ae00;
+    --bs-btn-hover-border-color: #e6ae00;
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-active-bg: #e6ae00;
+    --bs-btn-active-border-color: #e6ae00;
+    --bs-btn-active-color: var(--ink);
+    font-weight: 700;
+}
+
+.pagination {
+    --bs-pagination-color: var(--ink);
+    --bs-pagination-hover-color: var(--ink);
+    --bs-pagination-active-bg: var(--asphalt);
+    --bs-pagination-active-border-color: var(--asphalt);
+}
+
+/* Картички */
+.card {
+    border: 0;
+    border-radius: 10px;
+}
+
+.car-card {
+    overflow: hidden;
+}
+
+/* Годината изглежда като регистрационен номер */
+.plate {
+    display: inline-block;
+    background: white;
+    border: 2px solid var(--ink);
+    border-left: 12px solid #0a4ea3;
+    border-radius: 5px;
+    padding: 0 0.6rem;
+    font-weight: 800;
+}
+
+/* Километрите изглеждат като километраж */
+.odometer {
+    display: inline-block;
+    background: var(--ink);
+    color: white;
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+    padding: 0 0.6rem;
+    font-variant-numeric: tabular-nums;
+}

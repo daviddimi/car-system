@@ -1,4 +1,4 @@
-<x-layout title="Нов модел">
+<x-admin-layout title="Нов модел">
     <h1 class="mb-4">Нов модел</h1>
 
     <div class="card card-body">
@@ -11,4 +11,4 @@
             <a href="{{ route('admin.car-models.index') }}" class="btn btn-outline-secondary">Отказ</a>
         </form>
     </div>
-</x-layout>
+</x-admin-layout>

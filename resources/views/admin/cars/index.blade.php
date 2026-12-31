@@ -1,4 +1,4 @@
-<x-layout title="Автомобили">
+<x-admin-layout title="Автомобили">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="mb-0">Автомобили</h1>
         <a href="{{ route('admin.cars.create') }}" class="btn btn-primary">+ Нов автомобил</a>
@@ -49,4 +49,4 @@
     </table>
 
     {{ $cars->links() }}
-</x-layout>
+</x-admin-layout>

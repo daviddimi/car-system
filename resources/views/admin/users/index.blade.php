@@ -1,4 +1,4 @@
-<x-layout title="Потребители">
+<x-admin-layout title="Потребители">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="mb-0">Потребители</h1>
         <a href="{{ route('admin.users.create') }}" class="btn btn-primary">+ Нов потребител</a>
@@ -35,4 +35,4 @@
     </table>
 
     {{ $users->links() }}
-</x-layout>
+</x-admin-layout>

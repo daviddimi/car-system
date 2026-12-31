@@ -55,26 +55,13 @@
     @if ($cars->isEmpty())
         <p class="text-muted">Няма намерени автомобили.</p>
     @else
-        <table class="table table-striped table-hover">
-            <thead>
-                <tr>
-                    <th>Производител</th>
-                    <th>Модел</th>
-                    <th>Година</th>
-                    <th>Километри</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($cars as $car)
-                    <tr>
-                        <td>{{ $car->carModel->manufacturer->name }}</td>
-                        <td>{{ $car->carModel->name }}</td>
-                        <td>{{ $car->year }}</td>
-                        <td>{{ number_format($car->mileage, 0, ',', ' ') }} км</td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
+            <div class="row">
+            @foreach ($cars as $car)
+                <div class="col-md-4 mb-4">
+                    <x-car-card :car="$car" />
+                </div>
+            @endforeach
+        </div>
 
 <!--$cars->links() чертае бутоните за страниците -->
         {{ $cars->links() }}

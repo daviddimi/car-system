@@ -62,5 +62,14 @@ class CarController extends Controller
 
         // compact е съкратено от ['cars' => $cars, ...]
         return view('cars.index', compact('cars', 'manufacturers', 'carModels'));
+
+    }
+    
+    // Laravel намира автомобила по id от URL-а, ако го няма връща 404
+    public function show(Car $car)
+    {
+        $car->load('carModel.manufacturer');
+
+        return view('cars.show', compact('car'));
     }
 }

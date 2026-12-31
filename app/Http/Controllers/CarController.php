@@ -64,7 +64,7 @@ class CarController extends Controller
         return view('cars.index', compact('cars', 'manufacturers', 'carModels'));
 
     }
-    
+
     // Laravel намира автомобила по id от URL-а, ако го няма връща 404
     public function show(Car $car)
     {

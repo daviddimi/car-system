@@ -20,10 +20,12 @@
                     <td>{{ $manufacturer->founded_year }}</td>
                     <td>{{ $manufacturer->car_models_count }}</td>
                     <td class="text-end">
-                        <a href="{{ route('admin.manufacturers.edit', $manufacturer) }}" class="btn btn-sm btn-outline-primary">Редактирай</a>
+                        <a href="{{ route('admin.manufacturers.edit', $manufacturer) }}"
+                            class="btn btn-sm btn-outline-primary">Редактирай</a>
 
-                        <form method="POST" action="{{ route('admin.manufacturers.destroy', $manufacturer) }}" class="d-inline"
-                              onsubmit="return confirm('Сигурни ли сте? Ще бъдат изтрити и всички модели и автомобили на този производител.')">
+                        <form method="POST" action="{{ route('admin.manufacturers.destroy', $manufacturer) }}"
+                            class="d-inline"
+                            onsubmit="return confirm('Сигурни ли сте? Ще бъдат изтрити и всички модели и автомобили на този производител.')">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-sm btn-outline-danger">Изтрий</button>

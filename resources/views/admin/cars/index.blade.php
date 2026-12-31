@@ -20,7 +20,8 @@
                 <tr>
                     <td>
                         @if ($car->image)
-                            <img src="{{ asset('storage/' . $car->image) }}" alt="" class="rounded" style="width: 80px; height: 55px; object-fit: cover;">
+                            <img src="{{ asset('storage/' . $car->image) }}" alt="" class="rounded"
+                                style="width: 80px; height: 55px; object-fit: cover;">
                         @else
                             <span class="text-muted">—</span>
                         @endif
@@ -30,10 +31,11 @@
                     <td>{{ $car->year }}</td>
                     <td>{{ number_format($car->mileage, 0, ',', ' ') }} км</td>
                     <td class="text-end">
-                        <a href="{{ route('admin.cars.edit', $car) }}" class="btn btn-sm btn-outline-primary">Редактирай</a>
+                        <a href="{{ route('admin.cars.edit', $car) }}"
+                            class="btn btn-sm btn-outline-primary">Редактирай</a>
 
                         <form method="POST" action="{{ route('admin.cars.destroy', $car) }}" class="d-inline"
-                              onsubmit="return confirm('Сигурни ли сте, че искате да изтриете този автомобил?')">
+                            onsubmit="return confirm('Сигурни ли сте, че искате да изтриете този автомобил?')">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-sm btn-outline-danger">Изтрий</button>

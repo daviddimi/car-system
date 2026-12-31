@@ -20,10 +20,12 @@
                     <td>{{ $carModel->manufacturer->name }}</td>
                     <td>{{ $carModel->cars_count }}</td>
                     <td class="text-end">
-                        <a href="{{ route('admin.car-models.edit', $carModel) }}" class="btn btn-sm btn-outline-primary">Редактирай</a>
+                        <a href="{{ route('admin.car-models.edit', $carModel) }}"
+                            class="btn btn-sm btn-outline-primary">Редактирай</a>
 
-                        <form method="POST" action="{{ route('admin.car-models.destroy', $carModel) }}" class="d-inline"
-                              onsubmit="return confirm('Сигурни ли сте? Ще бъдат изтрити и всички автомобили от този модел.')">
+                        <form method="POST" action="{{ route('admin.car-models.destroy', $carModel) }}"
+                            class="d-inline"
+                            onsubmit="return confirm('Сигурни ли сте? Ще бъдат изтрити и всички автомобили от този модел.')">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-sm btn-outline-danger">Изтрий</button>

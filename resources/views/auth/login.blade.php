@@ -6,15 +6,15 @@
                     <h1 class="h3 mb-4 text-center">Вход в админ панела</h1>
 
                     <form method="POST" action="{{ route('login') }}">
-<!-- @ csrf скрито поле с секретен токен, и ларавел го отбива всеки ПОСТ без това и хвърля грешка-->
+                        <!-- @ csrf скрито поле с секретен токен, и ларавел го отбива всеки ПОСТ без това и хвърля грешка-->
                         @csrf
 
                         <div class="mb-3">
                             <label for="email" class="form-label">Имейл</label>
                             <input type="email" name="email" id="email"
-                                   class="form-control @error('email') is-invalid @enderror"
-                                   value="{{ old('email') }}" required autofocus>
-<!-- @ error и @ enderror приказва съдъжрина само ако полето има грешка-->
+                                class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}"
+                                required autofocus>
+                            <!-- @ error и @ enderror приказва съдъжрина само ако полето има грешка-->
                             @error('email')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -23,7 +23,7 @@
                         <div class="mb-3">
                             <label for="password" class="form-label">Парола</label>
                             <input type="password" name="password" id="password"
-                                   class="form-control @error('password') is-invalid @enderror" required>
+                                class="form-control @error('password') is-invalid @enderror" required>
                             @error('password')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror

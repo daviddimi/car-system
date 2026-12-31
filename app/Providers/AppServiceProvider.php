@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,7 +20,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //казваме на ларавел да ги чертае линковете с Bootstrap 5 класи
+        // казваме на ларавел да ги чертае линковете с Bootstrap 5 класи
         Paginator::useBootstrapFive();
     }
 }

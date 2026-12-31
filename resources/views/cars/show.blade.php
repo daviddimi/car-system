@@ -5,9 +5,10 @@
         <div class="col-md-7">
             @if ($car->image)
                 <img src="{{ asset('storage/' . $car->image) }}" class="img-fluid rounded"
-                     alt="{{ $car->carModel->manufacturer->name }} {{ $car->carModel->name }}">
+                    alt="{{ $car->carModel->manufacturer->name }} {{ $car->carModel->name }}">
             @else
-                <div class="bg-light text-muted rounded d-flex align-items-center justify-content-center" style="height: 300px;">
+                <div class="bg-light text-muted rounded d-flex align-items-center justify-content-center"
+                    style="height: 300px;">
                     Няма снимка
                 </div>
             @endif

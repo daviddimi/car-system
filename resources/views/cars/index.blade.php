@@ -30,8 +30,9 @@
                 <select name="car_model_id" id="car_model_id" class="form-select">
                     <option value="">Всички</option>
                     @foreach ($carModels as $carModel)
-        <!-- @ selected(..) означава избраната опция ако условието е true -->
-                        <option value="{{ $carModel->id }}" data-manufacturer="{{ $carModel->manufacturer_id }}" @selected(request('car_model_id') == $carModel->id)>
+                        <!-- @ selected(..) означава избраната опция ако условието е true -->
+                        <option value="{{ $carModel->id }}" data-manufacturer="{{ $carModel->manufacturer_id }}"
+                            @selected(request('car_model_id') == $carModel->id)>
                             {{ $carModel->manufacturer->name }} {{ $carModel->name }}
                         </option>
                     @endforeach
@@ -40,8 +41,8 @@
 
             <div class="col-md-2">
                 <label for="year" class="form-label">Година</label>
-    <!-- name="year" чете $request->input('year') от контролера -->
-    <!-- request('year') връща внесената стойност за да не се изтрие полето от търсенето -->
+                <!-- name="year" чете $request->input('year') от контролера -->
+                <!-- request('year') връща внесената стойност за да не се изтрие полето от търсенето -->
                 <input type="number" name="year" id="year" class="form-control" value="{{ request('year') }}">
             </div>
 
@@ -55,7 +56,7 @@
     @if ($cars->isEmpty())
         <p class="text-muted">Няма намерени автомобили.</p>
     @else
-            <div class="row">
+        <div class="row">
             @foreach ($cars as $car)
                 <div class="col-md-4 mb-4">
                     <x-car-card :car="$car" />
@@ -63,7 +64,7 @@
             @endforeach
         </div>
 
-<!--$cars->links() чертае бутоните за страниците -->
+        <!--$cars->links() чертае бутоните за страниците -->
         {{ $cars->links() }}
     @endif
 

@@ -1,5 +1,5 @@
 <x-layout title="Начало">
-        <x-slot:hero>
+    <x-slot:hero>
         <section class="hero">
             <div class="container">
                 <h1>Намерете автомобил по марка, модел и година</h1>
